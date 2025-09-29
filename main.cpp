@@ -17,6 +17,7 @@ struct reviewNode {
 void addReviewHead(reviewNode*& head, float rating, const string& comment);
 void addReviewTail(reviewNode*& head, float rating, const string& comment);
 void displayReviews(const reviewNode* head);
+void deleteList(reviewNode*& head);
 
 // Main
 int main() {
@@ -52,14 +53,17 @@ int main() {
             addReviewTail(head, rating, comment);
         }
 
-        cout << "Enter another review? Y/N:";
+        cout << "Enter another review? Y/N: ";
         cin >> cont;
         cin.ignore();
     }
-    
+
     // Display all reviews
     displayReviews(head);
 
+
+    // Free memory
+    deleteList(head);
 
     return 0;
 }
@@ -103,9 +107,21 @@ void displayReviews(const reviewNode* head) {
     while (curr) {
         cout << "Review #" << ctr << ": ";
         cout << curr->rating << " : " << curr->comment << endl;
-        curr = curr->next;
         ctr++;
         total += curr->rating;
+        curr = curr->next;
+
     }
     cout << "Average rating: " << (total / ctr) << endl;
+}
+
+void deleteList(reviewNode*& head) {
+    // Deletes all nodes in the linked list to free memory
+    // arg: ptr to head
+
+    while (head) {
+        reviewNode* next = head->next;
+        delete head;
+        head = next;
+    }
 }
