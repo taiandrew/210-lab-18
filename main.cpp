@@ -26,3 +26,14 @@ int main() {
 
     return 0;
 }
+
+// Programmer functions
+
+void addReviewHead(reviewNode*& head, float rating, const string& comment) {
+    // Adds node at the head of the linked list
+    // args: ptr to head, data for new node
+
+    reviewNode* newnode = new reviewNode{rating, comment, head};        // Create new node
+    head = newnode;     // Update head to new node
+}
+
