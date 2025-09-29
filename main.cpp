@@ -37,3 +37,19 @@ void addReviewHead(reviewNode*& head, float rating, const string& comment) {
     head = newnode;     // Update head to new node
 }
 
+void addReviewTail(reviewNode*& head, float rating, const string& comment) {
+    // Adds node at the tail of the linked list
+    // args: ptr to head, data for new node
+
+    reviewNode* newnode = new reviewNode{rating, comment, nullptr};
+
+    if (head==nullptr) {    // List is empty; put this at the head
+        head = newnode;
+    } else {                // Traverse to the end; put it there
+        reviewNode* curr = head;
+        while (curr->next) {
+            curr = curr->next;
+        }
+        curr->next = newnode;
+    }
+}
