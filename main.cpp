@@ -24,6 +24,16 @@ int main() {
     // Initialize linked list
     reviewNode* head = nullptr;
 
+    // User choice of add method
+    int choice;
+    cout << "Which linked list method do you want to use?\n";
+    cout << "   1. Add to head\n";
+    cout << "   2. Add to tail\n";
+    cout << "Choice: ";
+    cin >> choice;
+    cin.ignore();   // Clear newline from input buffer
+
+
     return 0;
 }
 
