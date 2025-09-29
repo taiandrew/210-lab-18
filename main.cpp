@@ -59,13 +59,16 @@ void displayReviews(const reviewNode* head) {
     // arg: ptr to head
 
     int ctr = 1;
+    float total = 0.0;
     const reviewNode* curr = head;  // Start at head; don't modify any node
 
-    // Traverse list and print data
+    // Traverse list and print data; compute avg rating
     while (curr) {
         cout << "Review #" << ctr << ": ";
         cout << curr->rating << " : " << curr->comment << endl;
         curr = curr->next;
         ctr++;
+        total += curr->rating;
     }
+    cout << "Average rating: " << (total / ctr) << endl;
 }
