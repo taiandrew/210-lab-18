@@ -31,7 +31,34 @@ int main() {
     cout << "   2. Add to tail\n";
     cout << "Choice: ";
     cin >> choice;
-    cin.ignore();   // Clear newline from input buffer
+    cin.ignore();
+
+    // User input
+    float rating;
+    string comment;
+    char cont = 'Y';
+
+    while (cont == 'Y' || cont == 'y') {
+        cout << "Enter rating (0-5): ";
+        cin >> rating;
+        cin.ignore();
+
+        cout << "Enter comment: ";
+        getline(cin, comment);
+
+        if (choice == 1) {
+            addReviewHead(head, rating, comment);
+        } else {
+            addReviewTail(head, rating, comment);
+        }
+
+        cout << "Enter another review? Y/N:" << endl;
+        cin >> cont;
+        cin.ignore();
+    }
+
+    // Display all reviews
+    displayReviews(head);
 
 
     return 0;
