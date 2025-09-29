@@ -53,3 +53,19 @@ void addReviewTail(reviewNode*& head, float rating, const string& comment) {
         curr->next = newnode;
     }
 }
+
+void displayReviews(const reviewNode* head) {
+    // Displays all reviews in the linked list
+    // arg: ptr to head
+
+    int ctr = 1;
+    const reviewNode* curr = head;  // Start at head; don't modify any node
+
+    // Traverse list and print data
+    while (curr) {
+        cout << "Review #" << ctr << ": ";
+        cout << curr->rating << " : " << curr->comment << endl;
+        curr = curr->next;
+        ctr++;
+    }
+}
