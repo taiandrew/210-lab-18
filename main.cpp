@@ -39,7 +39,7 @@ int main() {
     char cont = 'Y';
 
     while (cont == 'Y' || cont == 'y') {
-        cout << "Enter rating (0-5): ";
+        cout << "\nEnter rating (0-5): ";
         cin >> rating;
         cin.ignore();
 
@@ -52,11 +52,11 @@ int main() {
             addReviewTail(head, rating, comment);
         }
 
-        cout << "Enter another review? Y/N:" << endl;
+        cout << "Enter another review? Y/N:";
         cin >> cont;
         cin.ignore();
     }
-
+    
     // Display all reviews
     displayReviews(head);
 
