@@ -61,7 +61,6 @@ int main() {
     // Display all reviews
     displayReviews(head);
 
-
     // Free memory
     deleteList(head);
 
@@ -96,7 +95,7 @@ void addReviewTail(reviewNode*& head, float rating, const string& comment) {
 }
 
 void displayReviews(const reviewNode* head) {
-    // Displays all reviews in the linked list
+    // Displays all reviews in the linked list & average rating
     // arg: ptr to head
 
     int ctr = 1;
